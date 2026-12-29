@@ -16,5 +16,6 @@
     "lucide-react": "latest",
     "framer-motion": "latest"
   },
-  "devDependencies": {}
+  "devDependencies": {},
+  "type": "module"
 }
