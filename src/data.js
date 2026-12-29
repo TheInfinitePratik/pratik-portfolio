@@ -31,9 +31,7 @@ export const defaultContent = {
   certificates: [
     { id: "skill-mitra", title: "Skill Mitra Program", issuer: "Lend A Hand India", date: "", description: "Program experience involving student orientations, communication, teamwork and community engagement.", credentialUrl: "", fileUrl: "" },
     { id: "wadhwani-communication", title: "Effective Communication", issuer: "Wadhwani Foundation", date: "2025", description: "Certificate in effective communication.", credentialUrl: "", fileUrl: "" },
-    { id: "graphic-design", title: "Graphic Designing Course", issuer: "Certificate issuer to be added", date: "", description: "Graphic design training with Canva.", credentialUrl: "", fileUrl: "" },
     { id: "english-speaking", title: "English Speaking Course", issuer: "Freedom Employability Academy (FEA)", date: "", description: "English speaking and communication skills training.", credentialUrl: "", fileUrl: "" },
-    { id: "tally-prime", title: "Advanced Tally Prime", issuer: "Certificate issuer to be added", date: "", description: "Advanced Tally Prime training.", credentialUrl: "", fileUrl: "" }
   ],
   education: [],
   experience: []
