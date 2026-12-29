@@ -3,7 +3,7 @@ import { createRoot } from 'react-dom/client'
 import { motion, useScroll, useTransform } from 'framer-motion'
 import {
   ArrowDown, ArrowRight, ArrowUpRight, CheckCircle2, Code2, Download,
-  ExternalLink, Github, Linkedin, Mail, Menu, MousePointer2, Sparkles, X
+  ExternalLink, BriefcaseBusiness, Mail, Menu, MousePointer2, Sparkles, X
 } from 'lucide-react'
 import { defaultContent } from './data'
 import { loadPortfolioContent } from './supabase'
@@ -104,7 +104,7 @@ function PortfolioApp() {
               <h3>{project.title}</h3>
               <p>{project.description}</p>
               <div className="project-tags">{(project.stack || []).map(tag=><span key={tag}>{tag}</span>)}</div>
-              <div className="project-links">{project.github && <a href={project.github} target="_blank" rel="noreferrer">SOURCE CODE <Github size={14}/></a>}{project.live && <a href={project.live} target="_blank" rel="noreferrer">LIVE PROJECT <ExternalLink size={14}/></a>}</div>
+              <div className="project-links">{project.github && <a href={project.github} target="_blank" rel="noreferrer">SOURCE CODE <Code2 size={14}/></a>}{project.live && <a href={project.live} target="_blank" rel="noreferrer">LIVE PROJECT <ExternalLink size={14}/></a>}</div>
             </div>
           </Reveal>)}
         </div>
@@ -157,7 +157,7 @@ function PortfolioApp() {
         <div className="contact-top"><span className="eyebrow">06 / HAVE SOMETHING IN MIND?</span><span className="contact-aside">INTERNSHIPS · FREELANCE · COLLABORATIONS</span></div>
         <h2>LET'S BUILD<br/><em>WHAT'S NEXT.</em></h2>
         <a className="contact-email" href={`mailto:${profile.email}`}>{profile.email} <ArrowUpRight size={24}/></a>
-        <div className="contact-bottom"><span>GOOD CONVERSATIONS START WITH A HELLO.</span><div className="social-links"><a href={profile.github} target="_blank" rel="noreferrer"><Github size={16}/> GITHUB</a><a href={profile.linkedin} target="_blank" rel="noreferrer"><Linkedin size={16}/> LINKEDIN</a><a href={`mailto:${profile.email}`}><Mail size={16}/> EMAIL</a></div></div>
+        <div className="contact-bottom"><span>GOOD CONVERSATIONS START WITH A HELLO.</span><div className="social-links"><a href={profile.github} target="_blank" rel="noreferrer"><Code2 size={16}/> GITHUB</a><a href={profile.linkedin} target="_blank" rel="noreferrer"><BriefcaseBusiness size={16}/> LINKEDIN</a><a href={`mailto:${profile.email}`}><Mail size={16}/> EMAIL</a></div></div>
       </section>
     </main>
     <footer className="site-footer site-wrap"><a href="#home" className="wordmark"><span className="wordmark-icon">P.</span><span>PRATIK<span className="wordmark-slash">/</span></span></a><span>DESIGNED WITH INTENT. BUILT WITH CURIOSITY.</span><a href="/admin" className="admin-footer-link">ADMIN ↗</a><a href="#home">BACK TO TOP ↑</a><span>© 2026 {profile.name?.toUpperCase()}</span></footer>
