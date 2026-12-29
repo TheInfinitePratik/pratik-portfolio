@@ -1,16 +1,16 @@
 export const defaultContent = {
   profile: {
     name: "Pratik Mishra",
-    role: "MERN Stack Developer",
+    role: "Frontend Developer | MERN Stack Learner",
     headline: "Building scalable web applications and immersive digital experiences.",
     location: "Delhi, India",
     availability: "Open to internships, freelance work and collaborations",
-    summary: "I'm Pratik, a MERN Stack Developer focused on building responsive web experiences with thoughtful interfaces and practical functionality. I enjoy learning by shipping projects, improving the details, and turning ideas into working products.",
+    summary: "I'm Pratik, a frontend developer focused on building responsive web experiences with thoughtful interfaces and practical functionality while learning full-stack development. I enjoy learning by shipping projects, improving the details, and turning ideas into working products.",
     about: "My journey combines web development with a strong interest in visual design and user experience. I work with JavaScript, React, Next.js and the MERN ecosystem, and use tools like Git and GitHub to manage projects. I have built e-commerce interfaces, agency websites, browser utilities, interactive games and dashboard/authentication UI prototypes. I value clean code, clear communication and honest progress. I am continuing to strengthen my backend, database and deployment skills through hands-on work.",
     email: "pratikmishra79986@gmail.com",
     github: "https://github.com/TheInfinitePratik",
     linkedin: "https://www.linkedin.com/in/pratik-mishra-182385316/",
-    resumeIntro: "MERN Stack Developer focused on responsive web applications, user-friendly interfaces and continuous hands-on learning.",
+    resumeIntro: "Frontend Developer focused on responsive web applications, user-friendly interfaces and continuous hands-on learning.",
     resumeUrl: ""
   },
   stats: { publicRepos: 14, featuredBuilds: 6 },
@@ -24,9 +24,9 @@ export const defaultContent = {
   ],
   skillGroups: [
     { title: "Frontend development", items: ["HTML5", "CSS3", "JavaScript", "React", "Next.js", "Vite", "Tailwind CSS", "Responsive Design"] },
-    { title: "Backend & databases", items: ["Node.js", "Express.js", "MongoDB", "REST APIs", "Authentication fundamentals"] },
+    { title: "Currently learning", items: ["Node.js", "Express.js", "MongoDB", "REST APIs", "Authentication fundamentals"] },
     { title: "Tools & workflow", items: ["Git", "GitHub", "Vercel", "NPM", "VS Code"] },
-    { title: "Creative & productivity", items: ["Canva", "Video Editing", "UI Design", "Tally Prime"] }
+    { title: "Design & content", items: ["Canva", "Graphic Design", "Video Editing", "UI Design"] }
   ],
   certificates: [
     { id: "skill-mitra", title: "Skill Mitra Program", issuer: "Lend A Hand India", date: "", description: "Program experience involving student orientations, communication, teamwork and community engagement.", credentialUrl: "", fileUrl: "" },
