@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from 'react'
 import { createRoot } from 'react-dom/client'
-import { motion, useScroll, useTransform } from 'framer-motion'
+import { AnimatePresence, motion, useScroll, useTransform } from 'framer-motion'
 import {
   ArrowDown, ArrowRight, ArrowUpRight, CheckCircle2, Code2, Download,
   ExternalLink, BriefcaseBusiness, Mail, Menu, MousePointer2, Sparkles, X
@@ -12,13 +12,20 @@ import ResumePage from './Resume'
 import './style.css'
 
 function Reveal({ children, className = '', delay = 0 }) {
-  return <motion.div className={className} initial={{ opacity: 0, y: 30 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, amount: 0.12 }} transition={{ duration: .65, delay, ease: [.22, 1, .36, 1] }}>{children}</motion.div>
+  return <motion.div
+    className={className}
+    initial={{ opacity: 0, y: 38, scale: .985, filter: 'blur(10px)' }}
+    whileInView={{ opacity: 1, y: 0, scale: 1, filter: 'blur(0px)' }}
+    viewport={{ once: true, amount: 0.14 }}
+    transition={{ duration: .82, delay, ease: [.2, .75, .2, 1] }}
+  >{children}</motion.div>
 }
 
 function PortfolioApp() {
   const [content, setContent] = useState(defaultContent)
   const [menuOpen, setMenuOpen] = useState(false)
   const [time, setTime] = useState(new Date())
+  const [introVisible, setIntroVisible] = useState(true)
   const { scrollYProgress } = useScroll()
   const progress = useTransform(scrollYProgress, [0, 1], [0, 1])
 
@@ -28,6 +35,12 @@ function PortfolioApp() {
     return () => clearInterval(clock)
   }, [])
 
+  useEffect(() => {
+    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+    const timer = window.setTimeout(() => setIntroVisible(false), reducedMotion ? 120 : 1050)
+    return () => window.clearTimeout(timer)
+  }, [])
+
   const profile = content.profile || defaultContent.profile
   const projects = (content.projects || []).filter(project => project.featured !== false)
   const skills = content.skillGroups || []
@@ -35,6 +48,22 @@ function PortfolioApp() {
   const clockText = new Intl.DateTimeFormat('en-IN', { timeZone: 'Asia/Kolkata', hour: '2-digit', minute: '2-digit', hour12: false }).format(time)
 
   return <div className="portfolio">
+    <AnimatePresence>
+      {introVisible && <motion.div
+        className="intro-loader"
+        initial={{ opacity: 1 }}
+        exit={{ opacity: 0, y: -14, transition: { duration: .42, ease: [.7, 0, .3, 1] } }}
+        aria-label="Loading Pratik's portfolio"
+      >
+        <div className="intro-loader-inner">
+          <div className="intro-brand"><span className="intro-mark">P.</span><span>PRATIK<span>/</span></span></div>
+          <div className="intro-caption"><span>INITIALIZING DIGITAL SPACE</span><span>2026 / DELHI, IN</span></div>
+          <div className="intro-progress"><span/></div>
+          <div className="intro-footer"><span>DESIGN</span><i/> <span>DEVELOP</span><i/> <span>DEPLOY</span></div>
+        </div>
+        <div className="intro-orb intro-orb-one"/><div className="intro-orb intro-orb-two"/>
+      </motion.div>}
+    </AnimatePresence>
     <motion.div className="scroll-progress" style={{ scaleX: progress }}/>
     <header className="site-nav site-wrap">
       <a href="#home" className="wordmark"><span className="wordmark-icon">P.</span><span>PRATIK<span className="wordmark-slash">/</span></span></a>
