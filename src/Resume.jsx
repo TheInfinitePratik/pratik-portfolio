@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react'
-import { ArrowLeft, Download, Github, Linkedin, Mail, Printer } from 'lucide-react'
+import { ArrowLeft, Download, Code2, BriefcaseBusiness, Mail, Printer } from 'lucide-react'
 import { defaultContent } from './data'
 import { loadPortfolioContent } from './supabase'
 import './resume.css'
@@ -30,8 +30,8 @@ export default function ResumePage() {
         <div className="resume-contact">
           {p.location && <span>{p.location}</span>}
           {p.email && <a href={`mailto:${p.email}`}><Mail size={13}/>{p.email}</a>}
-          {p.github && <a href={p.github}><Github size={13}/>GitHub</a>}
-          {p.linkedin && <a href={p.linkedin}><Linkedin size={13}/>LinkedIn</a>}
+          {p.github && <a href={p.github}><Code2 size={13}/>GitHub</a>}
+          {p.linkedin && <a href={p.linkedin}><BriefcaseBusiness size={13}/>LinkedIn</a>}
         </div>
       </header>
 
