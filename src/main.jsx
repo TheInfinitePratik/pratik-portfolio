@@ -69,6 +69,20 @@ function PortfolioApp() {
             <div className="art-label art-label-top">DESIGN THINKING <span>+</span> CODE</div>
             <div className="art-label art-label-bottom">BUILT WITH CURIOSITY / 001</div>
             <div className="art-coordinate">28°36' N<br/>77°12' E</div>
+            <div className="tech-chip"><span/> REACT / NODE / UI</div>
+            <div className="tech-terminal" aria-label="Development terminal preview">
+              <div className="terminal-top">
+                <span className="terminal-lights"><i/><i/><i/></span>
+                <span>pratik@workspace</span>
+                <span className="terminal-live">LIVE</span>
+              </div>
+              <div className="terminal-body">
+                <p><b>❯</b> npm run build</p>
+                <p className="terminal-muted">vite · production build</p>
+                <p className="terminal-success"><CheckCircle2 size={13}/> build completed successfully</p>
+                <div className="terminal-meter"><span/></div>
+              </div>
+            </div>
           </motion.div>
         </div>
         <div className="hero-bottomline"><span>SCROLL TO EXPLORE <ArrowDown size={13}/></span><span>DESIGN-LED DEVELOPMENT</span><span>© 2026</span></div>
@@ -82,6 +96,13 @@ function PortfolioApp() {
           <a href={profile.github} target="_blank" rel="noreferrer">SEE THE CODE <ArrowUpRight size={15}/></a>
         </div>
       </section>
+
+      <div className="tech-marquee" aria-label="Technologies">
+        <div className="tech-marquee-track">
+          {['REACT', 'JAVASCRIPT', 'NEXT.JS', 'NODE.JS', 'EXPRESS', 'MONGODB', 'UI ENGINEERING', 'RESPONSIVE DESIGN'].map((item) => <span key={item}>{item}<i>✳</i></span>)}
+          {['REACT', 'JAVASCRIPT', 'NEXT.JS', 'NODE.JS', 'EXPRESS', 'MONGODB', 'UI ENGINEERING', 'RESPONSIVE DESIGN'].map((item) => <span key={item + '-copy'}>{item}<i>✳</i></span>)}
+        </div>
+      </div>
 
       <section id="work" className="work-section site-wrap section-space">
         <div className="section-heading">
