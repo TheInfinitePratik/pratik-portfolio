@@ -277,7 +277,7 @@ export default function AdminPage() {
         <div className="admin-json-section">
           <label className="admin-field"><span>Education entries (JSON array)</span><textarea rows={6} value={JSON.stringify(content.education || [],null,2)} onChange={e=>{try{setContent(c=>({...c,education:JSON.parse(e.target.value)}))}catch{}}}/></label>
           <label className="admin-field"><span>Experience entries (JSON array)</span><textarea rows={6} value={JSON.stringify(content.experience || [],null,2)} onChange={e=>{try{setContent(c=>({...c,experience:JSON.parse(e.target.value)}))}catch{}}}/></label>
-          <p className="admin-hint">Each education item: <code>{"{ "qualification": "...", "institution": "...", "period": "..." }"}</code>. Each experience item: <code>{"{ "role": "...", "organization": "...", "period": "...", "details": "..." }"}</code>.</p>
+          <p className="admin-hint">Each education item: <code>{'{ "qualification": "...", "institution": "...", "period": "..." }'}</code>. Each experience item: <code>{'{ "role": "...", "organization": "...", "period": "...", "details": "..." }'}</code>.</p>
         </div>
         <a className="admin-resume-preview" href="/resume" target="_blank" rel="noreferrer">Preview printable resume <ExternalLink size={15}/></a>
       </section>}
